@@ -17,22 +17,24 @@ class IntegratedBody : public ISimulated {
 
   public:
     IntegratedBody(float mass, bx::Vec3 position, libsgp4::DateTime epoch)
-        : mass(mass), ISimulated(position), acceleration{0}, epoch(epoch), r_{fromBx(position)},
-          v_{fromBx(velocity)} {}
-
-    IntegratedBody(float mass, bx::Vec3 position, bx::Vec3 rotation, libsgp4::DateTime epoch)
-        : mass(mass), ISimulated(position, rotation), acceleration(0), epoch(epoch),
+        : mass(mass), ISimulated(position), acceleration{0}, epoch(epoch),
           r_{fromBx(position)}, v_{fromBx(velocity)} {}
 
-    IntegratedBody(float mass, bx::Vec3 position, bx::Vec3 rotation, bx::Vec3 velocity,
+    IntegratedBody(float mass, bx::Vec3 position, bx::Vec3 rotation,
                    libsgp4::DateTime epoch)
-        : mass(mass), ISimulated(position, rotation, velocity), acceleration(0), epoch(epoch),
-          r_{fromBx(position)}, v_{fromBx(velocity)} {}
+        : mass(mass), ISimulated(position, rotation), acceleration(0),
+          epoch(epoch), r_{fromBx(position)}, v_{fromBx(velocity)} {}
+
+    IntegratedBody(float mass, bx::Vec3 position, bx::Vec3 rotation,
+                   bx::Vec3 velocity, libsgp4::DateTime epoch)
+        : mass(mass), ISimulated(position, rotation, velocity), acceleration(0),
+          epoch(epoch), r_{fromBx(position)}, v_{fromBx(velocity)} {}
 
     bx::Vec3 getPosition() const { return position; }
     float getMass() const { return mass; }
 
     void applyForce(Force force);
+    void addVelocity(bx::Vec3 dv) override;
 
     void step(float delta_time) override;
     double getOrbitalPeriodSeconds() override;

@@ -5,6 +5,12 @@ void obx::physics::IntegratedBody::applyForce(obx::physics::Force f) {
     acceleration = bx::add(acceleration, bx::mul(f.vector, 1.0f / mass));
 }
 
+void obx::physics::IntegratedBody::addVelocity(bx::Vec3 dv) {
+    std::cout << "hi" << std::endl;
+    v_ = v_ + fromBx(dv);
+    velocity = toBx(v_);
+}
+
 // runge kutta system rk4
 // https://www.youtube.com/watch?v=vNoFdtcPFdk
 void obx::physics::IntegratedBody::step(float delta_time) { stepD(delta_time); }
@@ -73,8 +79,8 @@ bx::Vec3 obx::physics::IntegratedBody::getPositionAt(libsgp4::DateTime time) {
 
     bx::Vec3 h = bx::cross(r0, v0);
 
-    bx::Vec3 eVec =
-        bx::sub(bx::mul(bx::cross(v0, h), 1.0f / MU), bx::mul(r0, 1.0f / static_cast<float>(r)));
+    bx::Vec3 eVec = bx::sub(bx::mul(bx::cross(v0, h), 1.0f / MU),
+                            bx::mul(r0, 1.0f / static_cast<float>(r)));
 
     double e = bx::length(eVec);
 
@@ -119,5 +125,6 @@ bx::Vec3 obx::physics::IntegratedBody::getPositionAt(libsgp4::DateTime time) {
     double x = a * (std::cos(E) - e);
     double y = a * std::sqrt(1.0 - e * e) * std::sin(E);
 
-    return bx::add(bx::mul(p, static_cast<float>(x)), bx::mul(q, static_cast<float>(y)));
+    return bx::add(bx::mul(p, static_cast<float>(x)),
+                   bx::mul(q, static_cast<float>(y)));
 }
