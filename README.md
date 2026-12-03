@@ -1,17 +1,17 @@
 # OrbitalX
 A spacecraft orbital analysis and simulation technology demonstrator written in C++ with the bgfx graphics abstraction layer.
 
-![Image of a SpaceX Dragon somehow in geostationary orbit captured from a simulated Sony Full-Frame sensor mounted to a 134mm lens](images/dragon.png)
-Image of a SpaceX Dragon somehow in geostationary orbit captured from a simulated Sony Full-Frame sensor mounted to a 134mm lens. (note: the SpaceX Dragon has never gone to geostationary orbit)
+![Orbits](images/geo.gif)
+Pictured: ISS (International Space Station), CSS (Chinese Space Station aka Tiangong), Imaginary satelite.
 
-![Image of the orbits of the ISS and CSS (Tiangong)](images/orbits.webp)
+![Follow View of the SpaceX Dragon](images/orbit.gif)
 Image of the orbits of the ISS and CSS (Tiangong) taken from geostationary orbit.
+
+![Top Down View from the North Pole of an Equitorial Satelite Manuvering](images/maneuver.gif)
+Top down view from the North Pole of an equitorial satelite maneuvering.
 
 ![Actual representation of what Africa would look like from a 400km orbit if taken with a 5mm lens](images/fisheye.png)
 Distortion effect observed from a simulated 5mm lens mounted on a Full-Frame Sony Camera flying above Africa. [That's not a bug btw, thats actually how it looks](https://science.nasa.gov/earth/earth-observatory/fisheye-over-sinai-147993/)
-
-![Image of the moon taken with a simulated Sony Full-Frame sensor mounted to a 1000mm lens](images/image.png)
-Image of the moon taken with a simulated Sony Full-Frame sensor mounted to a 1000mm lens.
 
 ## Building from scratch
 Clone this project, recursively:
