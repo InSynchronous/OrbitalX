@@ -2,12 +2,15 @@
 A spacecraft orbital analysis and simulation technology demonstrator written in C++ with the bgfx graphics abstraction layer.
 
 ![Orbits](images/geo.gif)
+
 Pictured: ISS (International Space Station), CSS (Chinese Space Station aka Tiangong), Imaginary satelite.
 
 ![Follow View of the SpaceX Dragon](images/orbit.gif)
+
 Image of the orbits of the ISS and CSS (Tiangong) taken from geostationary orbit.
 
 ![Top Down View from the North Pole of an Equitorial Satelite Manuvering](images/maneuver.gif)
+
 Top down view from the North Pole of an equitorial satelite maneuvering.
 
 ![Actual representation of what Africa would look like from a 400km orbit if taken with a 5mm lens](images/fisheye.png)
