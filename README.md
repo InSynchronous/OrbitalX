@@ -41,6 +41,8 @@ Go to the release tab and grab a build.
 > [!WARNING]
 > I don't have this executible signed by a trusted authority on macOS for obvious reasons. You will get a message saying Apple can't verify if the project is not malware. Please click the question mark icon to the top right and follow the instructions. It will lead you to a page where you can then click "launch anyways".
 
+![Macos Warning Screen](images/macos.png)
+
 
 ## Building from scratch
 Clone this project, recursively:
