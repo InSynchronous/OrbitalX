@@ -1,4 +1,5 @@
-# Macos .app bundling
+# macOS `.app` bundling
+
 Run:
 
 ```sh
@@ -6,15 +7,18 @@ APP="OrbitalX.app"
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(sysctl -n hw.ncpu)
+
 mkdir -p "$APP/Contents/MacOS"
 mkdir -p "$APP/Contents/Resources"
 
 cp build/OrbitalX "$APP/Contents/MacOS/OrbitalX"
+cp -R assets "$APP/Contents/Resources/"
+cp imgui.ini "$APP/Contents/Resources/imgui.ini"
 
-cp -r assets "$APP/Contents/Resources/"
+codesign --force --deep --sign - "$APP"
 ```
 
-Create `OrbitalX/Contents/Info.plist`:
+Create `OrbitalX.app/Contents/Info.plist`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -51,6 +55,7 @@ Create `OrbitalX/Contents/Info.plist`:
 ```
 
 You now have an app.
-```
+
+```sh
 open OrbitalX.app
 ```
