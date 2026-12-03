@@ -32,7 +32,14 @@ Distortion effect observed from a simulated 5mm lens mounted on a Full-Frame Son
     - U.S. Standard Atmosphere, 1976 data for very crude orbital decay prediction
 - Cross platform support for Linux (appimage) and MacOS (.app)
 
-# Building from scratch
+## Install
+Download the .AppImage (linux) or the .app (MacOS) from the releases tab. The binary is statically built so it should work out of the box.
+
+> [!NOTE]
+> Please note that only x86 linux machines and ARM-based MacOS devices are supported only. There is no support for Intel-x86 Macbooks or Linux on ARM.
+
+
+## Building from scratch
 Clone this project, recursively:
 
 ```sh
