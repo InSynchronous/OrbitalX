@@ -14,9 +14,13 @@ namespace obx::gfx_engine {
 struct UVCoord {
     float x, y;
 
-    UVCoord operator+(const UVCoord &other) const { return {x + other.x, y + other.y}; }
+    UVCoord operator+(const UVCoord &other) const {
+        return {x + other.x, y + other.y};
+    }
 
-    UVCoord operator-(const UVCoord &other) const { return {x - other.x, y - other.y}; }
+    UVCoord operator-(const UVCoord &other) const {
+        return {x - other.x, y - other.y};
+    }
 
     UVCoord operator*(float scalar) const { return {x * scalar, y * scalar}; }
 

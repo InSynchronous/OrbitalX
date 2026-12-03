@@ -22,7 +22,8 @@ class Mesh {
     friend class Renderer;
 
   public:
-    Mesh(bx::Vec3 position, bx::Vec3 rotation) : position(position), rotation(rotation) {
+    Mesh(bx::Vec3 position, bx::Vec3 rotation)
+        : position(position), rotation(rotation) {
         layout.begin()
             .add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
             .add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float)

@@ -15,8 +15,8 @@ void OrbitLineMesh::upload() {
     vertexBuffer = bgfx::createVertexBuffer(
         bgfx::copy(vertices.data(), vertices.size() * sizeof(Vertex)), layout);
 
-    // note: this is not a "MESH"; like it literally is just a list of points on the gpu to draw
-    // line segments through
+    // note: this is not a "MESH"; like it literally is just a list of points on
+    // the gpu to draw line segments through
 }
 
 void OrbitLineMesh::rebuild(bx::Vec3 position, bx::Vec3 rotation,

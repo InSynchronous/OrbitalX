@@ -15,9 +15,11 @@ void obx::physics::simulation::update(float delta_time) {
 
             double r = bx::distance(b1->getposition(), b2->getposition());
 
-            double magnitude = calculategravitationalforce(b1->getmass(), b2->getmass(), r);
+            double magnitude = calculategravitationalforce(b1->getmass(),
+b2->getmass(), r);
 
-            bx::vec3 direction = bx::normalize(bx::sub(b2->getposition(), b1->getposition()));
+            bx::vec3 direction = bx::normalize(bx::sub(b2->getposition(),
+b1->getposition()));
 
             force force(bx::mul(direction, magnitude));
 

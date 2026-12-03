@@ -29,8 +29,9 @@
 
 using namespace obx::physics;
 
-double FindMaxElevation(const libsgp4::CoordGeodetic &userGeo, libsgp4::SGP4 &sgp4,
-                        const libsgp4::DateTime &aos, const libsgp4::DateTime &los) {
+double FindMaxElevation(const libsgp4::CoordGeodetic &userGeo,
+                        libsgp4::SGP4 &sgp4, const libsgp4::DateTime &aos,
+                        const libsgp4::DateTime &los) {
     libsgp4::Observer obs(userGeo);
 
     bool running;
@@ -97,9 +98,11 @@ double FindMaxElevation(const libsgp4::CoordGeodetic &userGeo, libsgp4::SGP4 &sg
     return maxElevation;
 }
 
-libsgp4::DateTime FindCrossingPoint(const libsgp4::CoordGeodetic &userGeo, libsgp4::SGP4 &sgp4,
+libsgp4::DateTime FindCrossingPoint(const libsgp4::CoordGeodetic &userGeo,
+                                    libsgp4::SGP4 &sgp4,
                                     const libsgp4::DateTime &initialTime1,
-                                    const libsgp4::DateTime &initialTime2, bool findingAos) {
+                                    const libsgp4::DateTime &initialTime2,
+                                    bool findingAos) {
     libsgp4::Observer obs(userGeo);
 
     bool running;
@@ -171,11 +174,10 @@ libsgp4::DateTime FindCrossingPoint(const libsgp4::CoordGeodetic &userGeo, libsg
     return middleTime;
 }
 
-std::list<struct PassDetails> obx::physics::GeneratePassList(const libsgp4::CoordGeodetic &userGeo,
-                                                             libsgp4::SGP4 &sgp4,
-                                                             const libsgp4::DateTime &startTime,
-                                                             const libsgp4::DateTime &endTime,
-                                                             const int timeStep) {
+std::list<struct PassDetails> obx::physics::GeneratePassList(
+    const libsgp4::CoordGeodetic &userGeo, libsgp4::SGP4 &sgp4,
+    const libsgp4::DateTime &startTime, const libsgp4::DateTime &endTime,
+    const int timeStep) {
     std::list<struct PassDetails> passList;
 
     libsgp4::Observer obs(userGeo);
@@ -212,7 +214,8 @@ std::list<struct PassDetails> obx::physics::GeneratePassList(const libsgp4::Coor
                 /*
                  * find the point at which the satellite crossed the horizon
                  */
-                aosTime = FindCrossingPoint(userGeo, sgp4, previousTime, currentTime, true);
+                aosTime = FindCrossingPoint(userGeo, sgp4, previousTime,
+                                            currentTime, true);
             }
             foundAos = true;
         } else if (foundAos && topo.elevation < 0.0) {
@@ -225,7 +228,8 @@ std::list<struct PassDetails> obx::physics::GeneratePassList(const libsgp4::Coor
              * already have the aos, but now the satellite is below the horizon,
              * so find the los
              */
-            losTime = FindCrossingPoint(userGeo, sgp4, previousTime, currentTime, false);
+            losTime = FindCrossingPoint(userGeo, sgp4, previousTime,
+                                        currentTime, false);
 
             struct PassDetails pd;
             pd.aos = aosTime;

@@ -64,7 +64,9 @@ class Renderer {
     void (*imgui_user_callback)();
 
   public:
-    Renderer(int width, int height) : width(width), height(height) { this->initialize(); }
+    Renderer(int width, int height) : width(width), height(height) {
+        this->initialize();
+    }
     bool windowShouldClose() { return glfwWindowShouldClose(info.window); }
     void initialize();
     void addEntity(std::shared_ptr<Entity> entity);

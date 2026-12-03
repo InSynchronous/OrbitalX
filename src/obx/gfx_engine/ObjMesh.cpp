@@ -9,7 +9,8 @@
 #include <string>
 #include <vector>
 
-void obx::gfx_engine::ObjMesh::loadFromObj(const std::string &path, float scale) {
+void obx::gfx_engine::ObjMesh::loadFromObj(const std::string &path,
+                                           float scale) {
     std::ifstream file(path);
 
     if (!file.is_open()) {
@@ -84,7 +85,8 @@ void obx::gfx_engine::ObjMesh::loadFromObj(const std::string &path, float scale)
                 // each face reference gets its own vertex. this preserves UV
                 // seams.
                 if (vertices.size() >= 65535) {
-                    throw std::runtime_error("OBJ file exceeds 16-bit index limit");
+                    throw std::runtime_error(
+                        "OBJ file exceeds 16-bit index limit");
                 }
 
                 const bx::Vec3 position = positions[pi - 1];
@@ -103,17 +105,20 @@ void obx::gfx_engine::ObjMesh::loadFromObj(const std::string &path, float scale)
     }
 
     if (vertices.empty() || indices.empty()) {
-        throw std::runtime_error("OBJ file contains no usable geometry: " + path);
+        throw std::runtime_error("OBJ file contains no usable geometry: " +
+                                 path);
     }
 }
 
 void obx::gfx_engine::ObjMesh::upload() {
     vertexBuffer = bgfx::createVertexBuffer(
-        bgfx::copy(vertices.data(), static_cast<uint32_t>(vertices.size() * sizeof(Vertex))),
+        bgfx::copy(vertices.data(),
+                   static_cast<uint32_t>(vertices.size() * sizeof(Vertex))),
         layout);
 
     indexBuffer = bgfx::createIndexBuffer(
-        bgfx::copy(indices.data(), static_cast<uint32_t>(indices.size() * sizeof(uint16_t))));
+        bgfx::copy(indices.data(),
+                   static_cast<uint32_t>(indices.size() * sizeof(uint16_t))));
 
     assert(bgfx::isValid(vertexBuffer));
     assert(bgfx::isValid(indexBuffer));

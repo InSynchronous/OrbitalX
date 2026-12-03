@@ -845,6 +845,8 @@ int main() {
         moon.satelliteEntity->mesh->setPosition(
             moon.simulationEntity->getPosition());
 
+        // regenerate
+        regenerateOrbitalTrajectories();
         for (auto &dragon : orbitalSatellites) {
             auto dragonKm = dragon.simulationEntity->getPosition();
             dragon.satelliteEntity->mesh->setPosition(dragonKm);
@@ -869,9 +871,6 @@ int main() {
             } else {
                 dragon.markerSphereEntity->mesh->setScale({0.0f, 0.0f, 0.0f});
             }
-
-            // regenerate
-            regenerateOrbitalTrajectories();
 
             // @todo: figure out a better way than this for abstract classes
             static_cast<obx::gfx_engine::OrbitLineMesh *>(

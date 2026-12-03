@@ -22,7 +22,8 @@ void obx::gfx_engine::Renderer::setupGLFW() {
 
     glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
 
-    GLFWwindow *window = glfwCreateWindow(width, height, "orbitalX", nullptr, nullptr);
+    GLFWwindow *window =
+        glfwCreateWindow(width, height, "orbitalX", nullptr, nullptr);
 
     if (!window) {
         std::cout << "glfw window failed to open -1";
@@ -34,17 +35,20 @@ void obx::gfx_engine::Renderer::setupGLFW() {
 #ifdef __APPLE__
     void *nativeWindow = glfwGetCocoaWindow(window);
     void *nativeDisplay = nullptr;
-    bgfx::NativeWindowHandleType::Enum platformType = bgfx::NativeWindowHandleType::Default;
+    bgfx::NativeWindowHandleType::Enum platformType =
+        bgfx::NativeWindowHandleType::Default;
 #else
     void *nativeWindow = nullptr;
     void *nativeDisplay = nullptr;
-    bgfx::NativeWindowHandleType::Enum platformType = bgfx::NativeWindowHandleType::Default;
+    bgfx::NativeWindowHandleType::Enum platformType =
+        bgfx::NativeWindowHandleType::Default;
     if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
         nativeWindow = glfwGetWaylandWindow(window);
         nativeDisplay = glfwGetWaylandDisplay();
         platformType = bgfx::NativeWindowHandleType::Wayland;
     } else if (glfwGetPlatform() == GLFW_PLATFORM_X11) {
-        nativeWindow = reinterpret_cast<void *>(static_cast<uintptr_t>(glfwGetX11Window(window)));
+        nativeWindow = reinterpret_cast<void *>(
+            static_cast<uintptr_t>(glfwGetX11Window(window)));
         nativeDisplay = glfwGetX11Display();
     } else {
         std::cerr << "Unsupported platform\n";
@@ -92,11 +96,14 @@ bgfx::ShaderHandle obx::gfx_engine::Renderer::loadShader(const char *path) {
         return BGFX_INVALID_HANDLE;
     }
 
-    std::vector<char> data{std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>()};
+    std::vector<char> data{std::istreambuf_iterator<char>(file),
+                           std::istreambuf_iterator<char>()};
 
-    const bgfx::Memory *memory = bgfx::copy(data.data(), static_cast<uint32_t>(data.size()));
+    const bgfx::Memory *memory =
+        bgfx::copy(data.data(), static_cast<uint32_t>(data.size()));
     std::cout << "Loading shader: " << path << " (" << data.size() << " bytes)"
-              << " Renderer: " << bgfx::getRendererName(bgfx::getRendererType()) << '\n';
+              << " Renderer: " << bgfx::getRendererName(bgfx::getRendererType())
+              << '\n';
 
     return bgfx::createShader(memory);
 }
@@ -105,10 +112,13 @@ void obx::gfx_engine::Renderer::buildPrograms(std::string shaderDirectory) {
     std::string vertexPath = std::string(shaderDirectory) + "vs_cube.bin";
     std::string fragmentPath = std::string(shaderDirectory) + "fs_cube.bin";
 
-    bgfx::ShaderHandle triangleMeshVertexShader = loadShader(vertexPath.c_str());
-    bgfx::ShaderHandle triangleMeshFragmentShader = loadShader(fragmentPath.c_str());
+    bgfx::ShaderHandle triangleMeshVertexShader =
+        loadShader(vertexPath.c_str());
+    bgfx::ShaderHandle triangleMeshFragmentShader =
+        loadShader(fragmentPath.c_str());
 
-    if (!bgfx::isValid(triangleMeshVertexShader) || !bgfx::isValid(triangleMeshFragmentShader)) {
+    if (!bgfx::isValid(triangleMeshVertexShader) ||
+        !bgfx::isValid(triangleMeshFragmentShader)) {
         std::cerr << "Shader loading failed\n";
         bgfx::shutdown();
         glfwDestroyWindow(info.window);
@@ -116,17 +126,19 @@ void obx::gfx_engine::Renderer::buildPrograms(std::string shaderDirectory) {
         std::exit(-1);
     }
 
-    triangleMeshProgram =
-        bgfx::createProgram(triangleMeshVertexShader, triangleMeshFragmentShader, true);
+    triangleMeshProgram = bgfx::createProgram(triangleMeshVertexShader,
+                                              triangleMeshFragmentShader, true);
 
     // other shader
     vertexPath = std::string(shaderDirectory) + "vs_line.bin";
     fragmentPath = std::string(shaderDirectory) + "fs_line.bin";
 
     bgfx::ShaderHandle lineMeshVertexShader = loadShader(vertexPath.c_str());
-    bgfx::ShaderHandle lineMeshFragmentShader = loadShader(fragmentPath.c_str());
+    bgfx::ShaderHandle lineMeshFragmentShader =
+        loadShader(fragmentPath.c_str());
 
-    if (!bgfx::isValid(lineMeshVertexShader) || !bgfx::isValid(lineMeshFragmentShader)) {
+    if (!bgfx::isValid(lineMeshVertexShader) ||
+        !bgfx::isValid(lineMeshFragmentShader)) {
         std::cerr << "Shader loading failed\n";
         bgfx::shutdown();
         glfwDestroyWindow(info.window);
@@ -134,7 +146,8 @@ void obx::gfx_engine::Renderer::buildPrograms(std::string shaderDirectory) {
         std::exit(-1);
     }
 
-    lineMeshProgram = bgfx::createProgram(lineMeshVertexShader, lineMeshFragmentShader, true);
+    lineMeshProgram =
+        bgfx::createProgram(lineMeshVertexShader, lineMeshFragmentShader, true);
 
     // set uniforms
     u_lineColor = bgfx::createUniform("u_lineColor", bgfx::UniformType::Vec4);
@@ -173,8 +186,8 @@ void obx::gfx_engine::Renderer::initialize() {
         break;
 
     default:
-        std::cerr << "Unsupported renderer: " << bgfx::getRendererName(bgfx::getRendererType())
-                  << '\n';
+        std::cerr << "Unsupported renderer: "
+                  << bgfx::getRendererName(bgfx::getRendererType()) << '\n';
 
         bgfx::shutdown();
         glfwTerminate();
@@ -190,7 +203,8 @@ void obx::gfx_engine::Renderer::addEntity(std::shared_ptr<Entity> entity) {
     entities.push_back(std::move(entity));
 }
 
-void obx::gfx_engine::Renderer::addImguiCallback(void (*imgui_user_callback)()) {
+void obx::gfx_engine::Renderer::addImguiCallback(
+    void (*imgui_user_callback)()) {
     this->imgui_user_callback = imgui_user_callback;
 }
 
@@ -216,7 +230,8 @@ void obx::gfx_engine::Renderer::renderUI() {
     int fbw, fbh;
     glfwGetFramebufferSize(info.window, &fbw, &fbh);
     ImGui::Text("Framebuffer: %d x %d", fbw, fbh);
-    ImGui::Text("Cam: %.0f, %.0f, %.0f", camera.position.x, camera.position.y, camera.position.z);
+    ImGui::Text("Cam: %.0f, %.0f, %.0f", camera.position.x, camera.position.y,
+                camera.position.z);
 
     ImGui::Spacing();
     ImGui::End();
@@ -253,9 +268,11 @@ void obx::gfx_engine::Renderer::render() {
         resetHeight = height;
     }
 
-    bgfx::setViewRect(0, 0, 0, static_cast<uint16_t>(width), static_cast<uint16_t>(height));
+    bgfx::setViewRect(0, 0, 0, static_cast<uint16_t>(width),
+                      static_cast<uint16_t>(height));
 
-    bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x1a1a1aff, 0.0f, 0);
+    bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x1a1a1aff, 0.0f,
+                       0);
 
     float model[16];
     float view[16];
@@ -264,11 +281,12 @@ void obx::gfx_engine::Renderer::render() {
     float time = static_cast<float>(glfwGetTime());
 
     if (camera.useLookDir) {
-        bx::mtxLookAt(view, bx::Vec3{0.0f, 0.0f, 0.0f}, camera.lookDir, camera.up);
+        bx::mtxLookAt(view, bx::Vec3{0.0f, 0.0f, 0.0f}, camera.lookDir,
+                      camera.up);
     } else {
         float cameraTransform[16];
-        bx::mtxSRT(cameraTransform, 1.0f, 1.0f, 1.0f, camera.rotation.x, camera.rotation.y,
-                   camera.rotation.z, 0.0f, 0.0f, 0.0f);
+        bx::mtxSRT(cameraTransform, 1.0f, 1.0f, 1.0f, camera.rotation.x,
+                   camera.rotation.y, camera.rotation.z, 0.0f, 0.0f, 0.0f);
         bx::mtxInverse(view, cameraTransform);
     }
     // 120 deg fov
@@ -277,8 +295,8 @@ void obx::gfx_engine::Renderer::render() {
 
     const bool homogeneousDepth = bgfx::getCaps()->homogeneousDepth;
 
-    bx::mtxProj(projection, camera.fov, float(width) / height, farPlane, nearPlane,
-                homogeneousDepth);
+    bx::mtxProj(projection, camera.fov, float(width) / height, farPlane,
+                nearPlane, homogeneousDepth);
     bgfx::setViewTransform(0, view, projection);
 
     for (auto &entity : entities) {
@@ -290,8 +308,8 @@ void obx::gfx_engine::Renderer::render() {
         const float y = mesh->position.y - camera.position.y;
         const float z = mesh->position.z - camera.position.z;
 
-        mtxSRT(model, mesh->scale.x, mesh->scale.y, mesh->scale.z, mesh->rotation.x,
-               mesh->rotation.y, mesh->rotation.z, x, y, z);
+        mtxSRT(model, mesh->scale.x, mesh->scale.y, mesh->scale.z,
+               mesh->rotation.x, mesh->rotation.y, mesh->rotation.z, x, y, z);
 
         bgfx::setTransform(model);
         bgfx::setVertexBuffer(0, mesh->vertexBuffer);
@@ -299,20 +317,21 @@ void obx::gfx_engine::Renderer::render() {
             bgfx::setIndexBuffer(mesh->indexBuffer);
             bgfx::setTexture(0, sampler, texture);
 
-            bgfx::setState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_WRITE_Z |
-                           BGFX_STATE_DEPTH_TEST_GREATER);
+            bgfx::setState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A |
+                           BGFX_STATE_WRITE_Z | BGFX_STATE_DEPTH_TEST_GREATER);
             bgfx::submit(0, triangleMeshProgram);
         } else if (mesh->meshType == MeshType::LINE_MESH) {
             // no textures, no index buffer; the line mesh is kinda dookie
             // @todo add a better way to change colors or something
-            bgfx::setState(BGFX_STATE_PT_LINESTRIP | BGFX_STATE_DEPTH_TEST_GREATER |
+            bgfx::setState(BGFX_STATE_PT_LINESTRIP |
+                           BGFX_STATE_DEPTH_TEST_GREATER |
                            BGFX_STATE_WRITE_RGB | BGFX_STATE_BLEND_ALPHA);
 
             // bind uniform
             bgfx::setUniform(u_lineColor, mesh->lineColor);
 
-            // i think you keep it the same id to ensure the depth buffer is the same but don't
-            // quote me on that (imgui is 255 btw)
+            // i think you keep it the same id to ensure the depth buffer is the
+            // same but don't quote me on that (imgui is 255 btw)
             bgfx::submit(0, lineMeshProgram);
         }
     }

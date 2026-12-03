@@ -21,7 +21,8 @@ class ObjMesh : public Mesh {
         : Mesh{position, rotation} {
         loadFromObj(path, 1);
     }
-    ObjMesh(bx::Vec3 position, bx::Vec3 rotation, const std::string &path, float scale)
+    ObjMesh(bx::Vec3 position, bx::Vec3 rotation, const std::string &path,
+            float scale)
         : Mesh{position, rotation} {
         loadFromObj(path, scale);
     }

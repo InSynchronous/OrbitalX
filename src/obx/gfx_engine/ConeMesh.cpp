@@ -7,11 +7,12 @@
 #include <cstdint>
 #include <vector>
 
-obx::gfx_engine::ConeMesh::ConeMesh(const bx::Vec3 &position, const bx::Vec3 &rotation,
-                                    float height, float baseRadius, int segments,
+obx::gfx_engine::ConeMesh::ConeMesh(const bx::Vec3 &position,
+                                    const bx::Vec3 &rotation, float height,
+                                    float baseRadius, int segments,
                                     const bx::Vec3 &apex, const bx::Vec3 &axis)
-    : Mesh(position, rotation), height(height), baseRadius(baseRadius), segments(segments),
-      apex(apex), axis(bx::normalize(axis)) {}
+    : Mesh(position, rotation), height(height), baseRadius(baseRadius),
+      segments(segments), apex(apex), axis(bx::normalize(axis)) {}
 
 void obx::gfx_engine::ConeMesh::upload() {
     std::vector<Vertex> vertices;
@@ -19,8 +20,9 @@ void obx::gfx_engine::ConeMesh::upload() {
 
     constexpr float twoPi = 6.28318530718f;
 
-    const bx::Vec3 helper =
-        (std::fabs(axis.y) < 0.99f) ? bx::Vec3{0.0f, 1.0f, 0.0f} : bx::Vec3{1.0f, 0.0f, 0.0f};
+    const bx::Vec3 helper = (std::fabs(axis.y) < 0.99f)
+                                ? bx::Vec3{0.0f, 1.0f, 0.0f}
+                                : bx::Vec3{1.0f, 0.0f, 0.0f};
     const bx::Vec3 u = bx::normalize(bx::cross(helper, axis));
     const bx::Vec3 v = bx::cross(axis, u);
 
@@ -49,14 +51,17 @@ void obx::gfx_engine::ConeMesh::upload() {
     }
 
     vertexBuffer = bgfx::createVertexBuffer(
-        bgfx::copy(vertices.data(), static_cast<uint32_t>(vertices.size() * sizeof(Vertex))),
+        bgfx::copy(vertices.data(),
+                   static_cast<uint32_t>(vertices.size() * sizeof(Vertex))),
         layout);
     indexBuffer = bgfx::createIndexBuffer(
-        bgfx::copy(indices.data(), static_cast<uint32_t>(indices.size() * sizeof(uint16_t))));
+        bgfx::copy(indices.data(),
+                   static_cast<uint32_t>(indices.size() * sizeof(uint16_t))));
 }
 
 void obx::gfx_engine::ConeMesh::rebuild(float newHeight, float newBaseRadius,
-                                        const bx::Vec3 &newApex, const bx::Vec3 &newAxis) {
+                                        const bx::Vec3 &newApex,
+                                        const bx::Vec3 &newAxis) {
     height = newHeight;
     baseRadius = newBaseRadius;
     apex = newApex;
