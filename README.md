@@ -32,7 +32,17 @@ Distortion effect observed from a simulated 5mm lens mounted on a Full-Frame Son
     - U.S. Standard Atmosphere, 1976 data for very crude orbital decay prediction
 - Cross platform support for Linux (appimage) and MacOS (.app)
 
-# Building from scratch
+## Download
+Go to the release tab and grab a build.
+
+> [!NOTE]
+> Please note that only x86 Linux machines and ARM-based macOS devices are supported. There is no support for Intel x86 MacBooks or Linux on ARM.
+
+> [!WARNING]
+> I don't have this executible signed by a trusted authority on macOS for obvious reasons. You will get a message saying Apple can't verify if the project is not malware. Please click the question mark icon to the top right and follow the instructions. It will lead you to a page where you can then click "launch anyways".
+
+
+## Building from scratch
 Clone this project, recursively:
 
 ```sh
@@ -73,6 +83,9 @@ You should now have an executable in build:
 ```sh
 ./build/OrbitalX
 ```
+
+### .app file
+See `MACOS.md`.
 
 ## Copyright
 This project is distrobuted under the MIT licence. See `LICENCE`.
