@@ -83,6 +83,15 @@
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Frameworks/libglfw.dylib</key>
+		<dict>
+			<key>cdhash</key>
+			<data>
+			yWlYeFryPDDEqr2MlbUky/lv38k=
+			</data>
+			<key>requirement</key>
+			<string>cdhash H"c96958785af23c30c4aabd8c95b524cbf96fdfc9"</string>
+		</dict>
 		<key>Resources/assets/image.png</key>
 		<dict>
 			<key>hash2</key>

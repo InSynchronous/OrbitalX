@@ -10,11 +10,26 @@ cmake --build build -j$(sysctl -n hw.ncpu)
 
 mkdir -p "$APP/Contents/MacOS"
 mkdir -p "$APP/Contents/Resources"
+mkdir -p "$APP/Contents/Frameworks"
 
 cp build/OrbitalX "$APP/Contents/MacOS/OrbitalX"
 cp -R assets "$APP/Contents/Resources/"
 cp imgui.ini "$APP/Contents/Resources/imgui.ini"
 
+# Bundle GLFW
+GLFW_LIB="$(find "$(brew --prefix glfw)/lib" -maxdepth 1 -name 'libglfw*.dylib' -print -quit)"
+GLFW_NAME="$(basename "$GLFW_LIB")"
+
+cp -L "$GLFW_LIB" "$APP/Contents/Frameworks/$GLFW_NAME"
+
+# Update GLFW dynamic library reference
+GLFW_DEP="$(otool -L "$APP/Contents/MacOS/OrbitalX" | awk '/libglfw.*dylib/{print $1; exit}')"
+
+install_name_tool -change "$GLFW_DEP" \
+    "@executable_path/../Frameworks/$GLFW_NAME" \
+    "$APP/Contents/MacOS/OrbitalX"
+
+# Sign application
 codesign --force --deep --sign - "$APP"
 ```
 
